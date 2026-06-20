@@ -1,3 +1,9 @@
+import { CodeEditor } from "./ui/code-editor";
+
 export default function Home() {
-  return <main>Hello world</main>;
+  return (
+    <main>
+      <CodeEditor initialValue="console.log('hello world')" />
+    </main>
+  );
 }
