@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useDebounce } from "./hooks/use-debounce";
+import { AppHeader } from "./ui/app-header";
 import { ConsolePanel } from "./ui/console-panel";
 import { Preview } from "./ui/preview";
 
@@ -11,9 +12,24 @@ const CodeEditor = dynamic(
   { ssr: false },
 );
 
-const initialHtml = "<h1>Your live preview will render here…!</h1>";
-const initialCss = "h1 { color: tomato; }";
-const initialJs = "console.log('hello world')";
+const initialHtml = `<!-- Entry point -->
+<div class="app">
+  <h1>Hello, LiveCode</h1>
+  <button id="go">Run</button>
+</div>`;
+
+const initialCss = `.app {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+h1 { color: #10b981; }`;
+
+const initialJs = `const btn = document.getElementById("go");
+btn.addEventListener("click", () => {
+  console.log("Rendered \\u2728");
+});
+// Live reload enabled`;
 
 export default function Home() {
   const [html, setHtml] = useState(initialHtml);
@@ -25,20 +41,24 @@ export default function Home() {
   const debouncedJs = useDebounce(js);
 
   return (
-    <main className="flex h-dvh flex-col">
-      <div className="flex min-h-0 flex-1">
+    <main className="flex h-dvh flex-col bg-background text-foreground">
+      <AppHeader />
+      <div className="grid min-h-0 flex-1 grid-cols-[1fr_1fr_1fr_3fr] divide-x divide-border">
         <CodeEditor
           language="html"
+          filename="index.html"
           initialValue={initialHtml}
           onChange={setHtml}
         />
         <CodeEditor
           language="css"
+          filename="styles.css"
           initialValue={initialCss}
           onChange={setCss}
         />
         <CodeEditor
           language="javascript"
+          filename="script.js"
           initialValue={initialJs}
           onChange={setJs}
         />

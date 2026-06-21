@@ -1,4 +1,7 @@
-import { useMemo } from "react";
+"use client";
+
+import { useMemo, useState } from "react";
+import { LockKeyhole, RotateCw } from "lucide-react";
 import {
   CONSOLE_LEVELS,
   PREVIEW_CONSOLE_MESSAGE,
@@ -58,6 +61,8 @@ const consoleBridgeScript = `{
 }`;
 
 export function Preview({ html, css, js }: PreviewProps) {
+  const [reloadKey, setReloadKey] = useState(0);
+
   const srcDoc = useMemo(
     () => `<!doctype html>
 <html>
@@ -74,14 +79,36 @@ export function Preview({ html, css, js }: PreviewProps) {
   );
 
   return (
-    <iframe
-      title="Preview"
-      sandbox="allow-scripts"
-      allow=""
-      referrerPolicy="no-referrer"
-      loading="lazy"
-      srcDoc={srcDoc}
-      className="size-full bg-white"
-    />
+    <div className="flex min-h-0 flex-col">
+      <div className="flex h-10 shrink-0 items-center gap-3 border-b border-border bg-background px-3">
+        <div className="flex items-center gap-1.5">
+          <span className="size-3 rounded-full bg-red-500" />
+          <span className="size-3 rounded-full bg-yellow-500" />
+          <span className="size-3 rounded-full bg-emerald-500" />
+        </div>
+        <div className="flex h-7 flex-1 items-center gap-2 rounded-md border border-border bg-card px-3 text-xs text-muted-foreground">
+          <LockKeyhole className="size-3" />
+          <span className="font-mono">localhost:3000/preview</span>
+        </div>
+        <button
+          type="button"
+          onClick={() => setReloadKey((k) => k + 1)}
+          aria-label="Reload preview"
+          className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
+        >
+          <RotateCw className="size-3.5" />
+        </button>
+      </div>
+      <iframe
+        key={reloadKey}
+        title="Preview"
+        sandbox="allow-scripts"
+        allow=""
+        referrerPolicy="no-referrer"
+        loading="lazy"
+        srcDoc={srcDoc}
+        className="min-h-0 flex-1 bg-white"
+      />
+    </div>
   );
 }
