@@ -9,7 +9,7 @@ import {
   PREVIEW_CONSOLE_RESET,
   type ConsoleLevel,
   type IncomingMessage,
-} from "./preview-protocol";
+} from "../preview/protocol";
 
 type ConsoleEntry = {
   id: number;
@@ -132,7 +132,10 @@ export function ConsolePanel() {
                 )}
               </span>
               <span
-                className={cn("whitespace-pre-wrap break-words", levelClass[entry.level])}
+                className={cn(
+                  "whitespace-pre-wrap break-words",
+                  levelClass[entry.level],
+                )}
               >
                 {entry.args.join(" ")}
               </span>

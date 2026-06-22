@@ -6,7 +6,7 @@ import {
   CONSOLE_LEVELS,
   PREVIEW_CONSOLE_MESSAGE,
   PREVIEW_CONSOLE_RESET,
-} from "./preview-protocol";
+} from "./protocol";
 
 type PreviewProps = {
   html: string;
@@ -79,7 +79,7 @@ export function Preview({ html, css, js }: PreviewProps) {
   );
 
   return (
-    <div className="flex min-h-0 flex-col">
+    <div className="flex min-h-0 h-dvh flex-col">
       <div className="flex h-10 shrink-0 items-center gap-3 border-b border-border bg-background px-3">
         <div className="flex items-center gap-1.5">
           <span className="size-3 rounded-full bg-red-500" />
@@ -112,3 +112,5 @@ export function Preview({ html, css, js }: PreviewProps) {
     </div>
   );
 }
+
+
