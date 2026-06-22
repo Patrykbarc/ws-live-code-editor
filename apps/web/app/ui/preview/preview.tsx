@@ -1,18 +1,18 @@
-"use client";
+"use client"
 
-import { useMemo, useState } from "react";
-import { LockKeyhole, RotateCw } from "lucide-react";
+import { useMemo, useState } from "react"
+import { LockKeyhole, RotateCw } from "lucide-react"
 import {
   CONSOLE_LEVELS,
   PREVIEW_CONSOLE_MESSAGE,
-  PREVIEW_CONSOLE_RESET,
-} from "./protocol";
+  PREVIEW_CONSOLE_RESET
+} from "./protocol"
 
 type PreviewProps = {
-  html: string;
-  css: string;
-  js: string;
-};
+  html: string
+  css: string
+  js: string
+}
 
 const consoleBridgeScript = `{
   const TYPE = ${JSON.stringify(PREVIEW_CONSOLE_MESSAGE)};
@@ -58,10 +58,10 @@ const consoleBridgeScript = `{
   addEventListener("unhandledrejection", (e) =>
     report(e.reason, "Unhandled promise rejection: "),
   );
-}`;
+}`
 
 export function Preview({ html, css, js }: PreviewProps) {
-  const [reloadKey, setReloadKey] = useState(0);
+  const [reloadKey, setReloadKey] = useState(0)
 
   const srcDoc = useMemo(
     () => `<!doctype html>
@@ -75,8 +75,8 @@ export function Preview({ html, css, js }: PreviewProps) {
     <script>${js}</script>
   </body>
 </html>`,
-    [html, css, js],
-  );
+    [html, css, js]
+  )
 
   return (
     <div className="flex min-h-0 h-dvh flex-col">
@@ -110,7 +110,5 @@ export function Preview({ html, css, js }: PreviewProps) {
         className="min-h-0 flex-1 bg-white"
       />
     </div>
-  );
+  )
 }
-
-

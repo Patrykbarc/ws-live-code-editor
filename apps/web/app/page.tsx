@@ -38,6 +38,8 @@ btn.addEventListener("click", () => {
 });
 // Live reload enabled`
 
+const COLLAPSE_ANIMATION_MS = 200
+
 export default function Home() {
   const [html, setHtml] = useState(initialHtml)
   const [css, setCss] = useState(initialCss)
@@ -46,20 +48,24 @@ export default function Home() {
   const [consoleCollapsed, setConsoleCollapsed] = useState(false)
   const consolePanelRef = useRef<PanelImperativeHandle>(null)
   const consoleElementRef = useRef<HTMLDivElement>(null)
-
-  const COLLAPSE_ANIMATION_MS = 200
+  const transitionTimerRef = useRef<number | null>(null)
 
   const toggleConsole = () => {
     const panel = consolePanelRef.current
     const element = consoleElementRef.current
     if (!panel || !element) return
 
+    if (transitionTimerRef.current !== null) {
+      window.clearTimeout(transitionTimerRef.current)
+    }
+
     element.style.transition = `flex ${COLLAPSE_ANIMATION_MS}ms ease-out`
     if (panel.isCollapsed()) panel.expand()
     else panel.collapse()
 
-    window.setTimeout(() => {
+    transitionTimerRef.current = window.setTimeout(() => {
       element.style.transition = ""
+      transitionTimerRef.current = null
     }, COLLAPSE_ANIMATION_MS)
   }
 
@@ -103,6 +109,8 @@ export default function Home() {
                 onChange={setJs}
               />
             </ResizablePanel>
+
+            <ResizableHandle />
 
             <ResizablePanel defaultSize={40}>
               <Preview

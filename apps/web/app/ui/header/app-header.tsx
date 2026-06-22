@@ -1,7 +1,7 @@
-import { CodeXml, Rocket, Share2, Users } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { ThemeToggle } from "./theme-toggle";
+import { CodeXml, Rocket, Share2, Users } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import { Button } from "@/components/ui/button"
+import { ThemeToggle } from "./theme-toggle"
 
 export function AppHeader() {
   return (
@@ -45,5 +45,5 @@ export function AppHeader() {
         </Button>
       </div>
     </header>
-  );
+  )
 }

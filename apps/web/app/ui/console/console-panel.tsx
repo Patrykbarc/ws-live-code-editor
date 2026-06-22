@@ -28,6 +28,14 @@ const levelClass: Record<ConsoleLevel, string> = {
   debug: "text-muted-foreground"
 }
 
+const iconLevelClass: Record<ConsoleLevel, string> = {
+  log: "text-muted-foreground",
+  info: "text-muted-foreground",
+  warn: "text-yellow-300",
+  error: "text-red-400",
+  debug: "text-muted-foreground"
+}
+
 function formatTimestamp(date: Date) {
   return date.toTimeString().slice(0, "00:00:00".length)
 }
@@ -77,11 +85,13 @@ export function ConsolePanel({ collapsed, onToggle }: ConsolePanelProps) {
 
   return (
     <section className="flex h-full min-h-0 w-full flex-col bg-background">
-      <header
-        onClick={onToggle}
-        className="flex h-10 shrink-0 cursor-pointer items-center justify-between border-b border-border px-3 hover:bg-muted/40"
-      >
-        <div className="flex items-center gap-2 text-xs font-semibold tracking-wide text-muted-foreground">
+      <header className="flex h-10 shrink-0 items-center justify-between border-b border-border pr-3">
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={!collapsed}
+          className="flex h-full flex-1 items-center gap-2 px-3 text-left text-xs font-semibold tracking-wide text-muted-foreground hover:bg-muted/40 hover:text-foreground"
+        >
           <span>CONSOLE</span>
           <Badge
             variant="secondary"
@@ -94,13 +104,10 @@ export function ConsolePanel({ collapsed, onToggle }: ConsolePanelProps) {
           ) : (
             <ChevronDown className="size-3.5" />
           )}
-        </div>
+        </button>
         <button
           type="button"
-          onClick={(event) => {
-            event.stopPropagation()
-            setEntries([])
-          }}
+          onClick={() => setEntries([])}
           aria-label="Clear console"
           className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-muted hover:text-foreground"
         >
@@ -117,16 +124,7 @@ export function ConsolePanel({ collapsed, onToggle }: ConsolePanelProps) {
               <span className="shrink-0 tabular-nums text-muted-foreground">
                 {entry.timestamp}
               </span>
-              <span
-                className={cn(
-                  "shrink-0",
-                  entry.level === "warn"
-                    ? "text-yellow-300"
-                    : entry.level === "error"
-                      ? "text-red-400"
-                      : "text-muted-foreground"
-                )}
-              >
+              <span className={cn("shrink-0", iconLevelClass[entry.level])}>
                 {entry.level === "warn" || entry.level === "error" ? (
                   <TriangleAlert className="size-3.5" />
                 ) : (
