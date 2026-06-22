@@ -3,12 +3,17 @@
 import dynamic from "next/dynamic";
 import { useState } from "react";
 import { useDebounce } from "./hooks/use-debounce";
-import { AppHeader } from "./ui/app-header";
-import { ConsolePanel } from "./ui/console-panel";
-import { Preview } from "./ui/preview";
+import { AppHeader } from "./ui/header/app-header";
+import { ConsolePanel } from "./ui/console/console-panel";
+import { Preview } from "./ui/preview/preview";
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/components/ui/resizable";
 
 const CodeEditor = dynamic(
-  () => import("./ui/code-editor").then((mod) => mod.CodeEditor),
+  () => import("./ui/editor/code-editor").then((mod) => mod.CodeEditor),
   { ssr: false },
 );
 
@@ -43,27 +48,44 @@ export default function Home() {
   return (
     <main className="flex h-dvh flex-col bg-background text-foreground">
       <AppHeader />
-      <div className="grid min-h-0 flex-1 grid-cols-[1fr_1fr_1fr_3fr] divide-x divide-border">
-        <CodeEditor
-          language="html"
-          filename="index.html"
-          initialValue={initialHtml}
-          onChange={setHtml}
-        />
-        <CodeEditor
-          language="css"
-          filename="styles.css"
-          initialValue={initialCss}
-          onChange={setCss}
-        />
-        <CodeEditor
-          language="javascript"
-          filename="script.js"
-          initialValue={initialJs}
-          onChange={setJs}
-        />
-        <Preview html={debouncedHtml} css={debouncedCss} js={debouncedJs} />
-      </div>
+      <ResizablePanelGroup className="grid min-h-0 flex-1 grid-cols-[1fr_1fr_1fr_3fr]">
+        <ResizablePanel>
+          <CodeEditor
+            language="html"
+            filename="index.html"
+            initialValue={initialHtml}
+            onChange={setHtml}
+          />
+        </ResizablePanel>
+
+        <ResizableHandle />
+
+        <ResizablePanel>
+          <CodeEditor
+            language="css"
+            filename="styles.css"
+            initialValue={initialCss}
+            onChange={setCss}
+          />
+        </ResizablePanel>
+
+        <ResizableHandle />
+
+        <ResizablePanel>
+          <CodeEditor
+            language="javascript"
+            filename="script.js"
+            initialValue={initialJs}
+            onChange={setJs}
+          />
+        </ResizablePanel>
+
+        <ResizableHandle />
+
+        <ResizablePanel>
+          <Preview html={debouncedHtml} css={debouncedCss} js={debouncedJs} />
+        </ResizablePanel>
+      </ResizablePanelGroup>
       <ConsolePanel />
     </main>
   );
